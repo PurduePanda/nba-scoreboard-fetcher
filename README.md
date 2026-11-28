@@ -9,12 +9,23 @@ This workflow involves a cron job at the center of the automation, a python scri
 
 ## Tech Stack
 
-- **Languages:** Bash and Python
-- **Libraries/Utilities:** Cron (Scheduling Utility)
-- **External tools:** free, public, and open-source API nba_api
+- **Languages:** Python, Bash
+- **Python Libraries:** nba_api
+- **External Tools:** Cron (daily task scheduler), Git
+- **Data Source:** NBA Statistics from stats.nba.com accessed through nba_api
+- **Data Storage:** Local Text File named report.txt
 
 ## Setup
 **Note:** You will need Git, Python 3, and Ubuntu (including WSL Ubuntu) for setup.
+
+**NOTE ON CRON:** Before following the steps below, make sure cron is already installed in Ubuntu. If not already installed in Ubuntu, install and start it using:
+```
+sudo apt update
+sudo apt install cron
+sudo service cron start
+```
+Cron is required for the automated execution section of the project's usage but is not required for manual execution.
+
 Follow the steps below in order to install and prepare the NBA Scoreboard Fetcher on Ubuntu.
 1. In your terminal, clone the repository:
    ```bash
@@ -70,12 +81,94 @@ cat report.txt
 
 **NOTE:** You must replace {absolute_project_path} with your actual directory for the project root directory in order to correctly add the daily schedule.
 
+### Example Output
+```
+Yesterday's NBA Scoreboard -- 2026-11-27
+------------------------------------
 
+New York Knicks (12-7): 105
+Miami Heat (11-7): 108
+
+Detroit Pistons (12-6): 113
+Milwaukee Bucks (2-18): 98
+
+Indiana Pacers (6-13): 87
+Philadelphia 76ers (16-4): 111
+
+Toronto Raptors (7-11): 124
+Brooklyn Nets (4-14): 100
+
+Boston Celtics (12-7): 86
+Atlanta Hawks (12-6): 87
+
+Minnesota Timberwolves (14-6): 109
+Memphis Grizzlies (15-5): 114
+
+Phoenix Suns (9-9): 109
+Dallas Mavericks (12-7): 113
+
+San Antonio Spurs (16-4): 99
+Los Angeles Lakers (15-4): 96
+
+Utah Jazz (3-17): 107
+Denver Nuggets (11-6): 120
+
+LA Clippers (4-14): 104
+New Orleans Pelicans (6-14): 105
+
+Portland Trail Blazers (13-6): 116
+Golden State Warriors (10-9): 94
+
+
+#############
+EASTERN CONFERENCE STANDINGS:
+#############
+1. Philadelphia 76ers (16-4)
+2. Atlanta Hawks (12-6)
+3. Detroit Pistons (12-6)
+4. Boston Celtics (12-7)
+5. New York Knicks (12-7)
+6. Miami Heat (11-7)
+7. Cleveland Cavaliers (9-10)
+8. Orlando Magic (7-10)
+9. Toronto Raptors (7-11)
+10. Washington Wizards (7-12)
+11. Chicago Bulls (6-12)
+12. Indiana Pacers (6-13)
+13. Charlotte Hornets (4-13)
+14. Brooklyn Nets (4-14)
+15. Milwaukee Bucks (2-18)
+
+#############
+WESTERN CONFERENCE STANDINGS:
+#############
+1. San Antonio Spurs (16-4)
+2. Los Angeles Lakers (15-4)
+3. Memphis Grizzlies (15-5)
+4. Houston Rockets (14-5)
+5. Minnesota Timberwolves (14-6)
+6. Portland Trail Blazers (13-6)
+7. Denver Nuggets (11-6)
+8. Dallas Mavericks (12-7)
+9. Oklahoma City Thunder (10-9)
+10. Golden State Warriors (10-9)
+11. Phoenix Suns (9-9)
+12. New Orleans Pelicans (6-14)
+13. LA Clippers (4-14)
+14. Utah Jazz (3-17)
+15. Sacramento Kings (2-16)
+```
 
 ## Roadmap
-- [X] Scrape Data from the Conference Standings for both East and West
-- [ ] Scrape Data from the League Leaders in Major Statistical Categories (PTS, REB, AST, etc.)
-- [ ] Scrape Data for a Specific Player's Career or Seasonal Totals Across Major Statistical Categories
+- [x] Set up Git repository and Python environment
+- [x] Retrieve and process NBA scoreboard data
+- [x] Generate daily report.txt
+- [x] Handle no-games and API request failures
+- [x] Implement Bash launcher
+- [x] Configure daily cron automation
+- [x] Add Eastern and Western Conference standings
+- [ ] Add league leaders for major statistical categories
+- [ ] Add individual player statistics
 
 ## Author
 Patrick Buckley (github.com/PurduePanda)
