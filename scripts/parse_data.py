@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from requests.exceptions import RequestException
 from nba_api.stats.endpoints import leaguestandingsv3
 
+# Requests yesterday's games to give summary of the previous day's NBA action.
 today = date.today()
 yesterday = today - timedelta(days=1)
 
@@ -13,6 +14,7 @@ except RequestException:
     with open("report.txt", "w") as file:
         file.write("There was an error fetching the scoreboard data.")
 else:
+    # Using gameId to group teams to avoid relying on API grouping order.
     games = {}
 
     for selected_team_dict in normalized_dict["LineScore"]:
@@ -47,7 +49,7 @@ else:
                             str(games[game_id][1]['losses']) + "): " +
                             str(games[game_id][1]['score']) + "\n")
                 file.write("\n")
-
+# Both requests are independent; scoreboard failure doesn't affect the standings request.
 try:
     standings = leaguestandingsv3.LeagueStandingsV3(season = "2026-27")
     standings_normalized = standings.get_normalized_dict()
@@ -65,6 +67,7 @@ else:
         elif team["Conference"] == "West":
             west_teams.append(team)
 
+    # Using PlayoffRank to order conference standings since it is given by the NBA API.
     sorted_east_teams = sorted(east_teams, key=lambda team: team["PlayoffRank"])
     sorted_west_teams = sorted(west_teams, key=lambda team: team["PlayoffRank"])
 
