@@ -170,5 +170,9 @@ WESTERN CONFERENCE STANDINGS:
 - [ ] Add league leaders for major statistical categories
 - [ ] Add individual player statistics
 
+## Demo
+
+[Watch the NBA Scoreboard Fetcher Video Walkthrough](https://youtu.be/xHy5VTdqCV0)
+
 ## Author
 Patrick Buckley (github.com/PurduePanda)
